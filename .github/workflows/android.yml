@@ -46,7 +46,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: i.am.pad-release apk
-          path: app/build/outputs/apk/release/*signed.apk
+          # "*signed.apk" would also match app-release-unsigned.apk.
+          path: ${{ steps.sign_app.outputs.signedFile }}
 
       - name: Upload debug artifacts
         uses: actions/upload-artifact@v4
@@ -67,7 +68,7 @@ jobs:
           path: dist
 
       - name: Rename APK
-        run: mv dist/*signed.apk "dist/I-Am-Pad-${GITHUB_REF_NAME}.apk"
+        run: mv dist/*-signed.apk "dist/I-Am-Pad-${GITHUB_REF_NAME}.apk"
 
       - uses: softprops/action-gh-release@v2
         with:
